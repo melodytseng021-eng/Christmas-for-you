@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Across the Distance</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at top, #285746, #10291f);
+    font-family: Georgia, serif;
+    color: #fff3dc;
+}
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to { transform: translateY(110vh) rotate(180deg); }
+}
+
+.card {
+    position: relative;
+    width: min(90%, 480px);
+    margin: 30px auto;
+    padding: 36px 24px;
+    background: rgba(14, 39, 30, 0.94);
+    border: 1px solid #bda578;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 20px 60px #0004;
+    z-index: 1;
+}
+
+h1 {
+    font-size: clamp(28px, 7vw, 42px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+p { line-height: 1.8; }
+
+.small {
+    color: #d6bd90;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.emoji {
+    font-size: 80px;
+    margin: 15px 0;
+}
+
+button, input {
+    font-size: 16px;
+    border-radius: 12px;
+    padding: 14px 18px;
+}
+
+button {
+    background: #a83d45;
+    color: white;
+    border: 0;
+    cursor: pointer;
+    margin: 7px 0;
+}
+
+button:hover { background: #c4545d; }
+
+input {
+    width: 100%;
+    text-align: center;
+    background: #fff8e9;
+    border: 1px solid #c8ad7f;
+}
+
+.page { display: none; }
+
+.page.active {
+    display: block;
+    animation: appear 0.6s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.option {
+    display: block;
+    width: 100%;
+    background: #315a49;
+    border: 1px solid #789382;
+}
+
+.message {
+    min-height: 28px;
+    color: #f0c8a0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.photo {
+    position: relative;
+    background: #f1e5cb;
+    color: #654b3b;
+    border: 7px solid #f1e5cb;
+    border-bottom-width: 20px;
+    border-radius: 4px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.photo img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gift {
+    background: transparent;
+    font-size: 100px;
+    animation: bounce 1s ease infinite alternate;
+}
+
+.gift:hover { background: transparent; }
+
+@keyframes bounce {
+    to { transform: translateY(-12px); }
+}
+
+.letter {
+    background: #fff5df;
+    color: #574037;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: left;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+    .snowflake { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<!-- 首頁 -->
+<section class="page active" id="home">
+    <div class="small">DECEMBER 25</div>
+    <div class="emoji">🎄</div>
+    <h1>Christmas Across the Distance</h1>
+    <p>Even though we're miles apart,
+    I wanted to create a little world
+    where we could spend Christmas together.</p>
+    <button onclick="showPage('unlock')">
+        Open Your Gift ♡
+    </button>
+</section>
+
+<!-- 紀念日解鎖 -->
+<section class="page" id="unlock">
+    <div class="emoji">💌</div>
+    <h1>A Little Secret</h1>
+    <p>Do you remember our anniversary?</p>
+    <form onsubmit="unlockGift(event)">
+        <input id="password" type="text"
+        inputmode="numeric" maxlength="4"
+        placeholder="MMDD" required>
+        <button type="submit">Unlock ♡</button>
+    </form>
+    <p class="message" id="unlockMessage"></p>
+</section>
+
+<!-- 戀愛默契測驗 -->
+<section class="page" id="quiz">
+    <div class="emoji">💗</div>
+    <div class="small" id="progress"></div>
+    <h1>How Well Do You Know Us?</h1>
+    <p id="question"></p>
+    <div id="options"></div>
+    <p class="message" id="feedback"></p>
+</section>
+
+<!-- 回憶照片 -->
+<section class="page" id="memories">
+    <h1>Our Little Moments</h1>
+    <p>Every moment with you is special.</p>
+
+    <div class="gallery">
+        <div class="photo">
+            Memory 01
+            <img src="photo1.jpg" alt="Our first memory"
+            onerror="this.remove()">
+        </div>
+
+        <div class="photo">
+            Memory 02
+            <img src="photo2.jpg" alt="Our second memory"
+            onerror="this.remove()">
+        </div>
+
+        <div class="photo">
+            Memory 03
+            <img src="photo3.jpg" alt="Our third memory"
+            onerror="this.remove()">
+        </div>
+
+        <div class="photo">
+            Memory 04
+            <img src="photo4.jpg" alt="Our fourth memory"
+            onerror="this.remove()">
+        </div>
+    </div>
+
+    <button onclick="showPage('surprise')">
+        One More Surprise
+    </button>
+</section>
+
+<!-- 禮物盒 -->
+<section class="page" id="surprise">
+    <h1>Your Christmas Gift</h1>
+    <p>There's one last thing I want to give you.</p>
+
+    <button class="gift" aria-label="Open gift"
+    onclick="showPage('letter')">🎁</button>
+
+    <p>Tap to open!</p>
+</section>
+
+<!-- 聖誕情書 -->
+<section class="page" id="letter">
+    <div class="emoji">❤️</div>
+    <h1>Merry Christmas, My Love</h1>
+
+    <div class="letter" id="letterContent"></div>
+
+    <p>Made with love, just for you.</p>
+
+    <button onclick="restart()">Play Again</button>
+</section>
+
+</main>
+
+<script>
+
+// ===== 個人化設定 =====
+
+const anniversary = "1225";
+
+const questions = [
+    {
+        question: "Which two places connect our hearts?",
+        options: ["Taiwan and Japan", "Japan and Korea", "Taiwan and France"],
+        answer: 0
+    },
+    {
+        question: "What makes Christmas special?",
+        options: ["Expensive gifts", "Spending time together", "Shopping"],
+        answer: 1
+    },
+    {
+        question: "What is my favorite thing?",
+        options: ["Being with you", "Waking up early", "Doing homework"],
+        answer: 0
+    }
+];
+
+const loveLetter = `My love,
+
+Merry Christmas!
+
+Even though we cannot always be together,
+you make my days brighter.
+
+Thank you for being part of my life.
+I hope we can make many more beautiful
+memories together.
+
+I love you.
+
+With love,
+Your girlfriend`;
+
+// ===== 遊戲功能 =====
+
+let currentQuestion = 0;
+
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+function unlockGift(event) {
+    event.preventDefault();
+
+    const input = document.getElementById("password").value.trim();
+
+    if (input === anniversary) {
+        currentQuestion = 0;
+        showPage("quiz");
+        loadQuestion();
+    } else {
+        document.getElementById("unlockMessage").textContent =
+        "Not quite! Try again, my love ♡";
+    }
+}
+
+function loadQuestion() {
+    const q = questions[currentQuestion];
+
+    document.getElementById("progress").textContent =
+        "QUESTION " + (currentQuestion + 1) + " / " + questions.length;
+
+    document.getElementById("question").textContent = q.question;
+    document.getElementById("feedback").textContent = "";
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.textContent = option;
+        button.onclick = () => checkAnswer(index);
+        options.appendChild(button);
+    });
+}
+
+function checkAnswer(index) {
+    if (index === questions[currentQuestion].answer) {
+
+        document.getElementById("feedback").textContent =
+        "Correct! ♡";
+
+        document.querySelectorAll(".option").forEach(button => {
+            button.disabled = true;
+        });
+
+        setTimeout(() => {
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showPage("memories");
+            }
+        }, 800);
+
+    } else {
+        document.getElementById("feedback").textContent =
+        "Oops! Try again ♡";
+    }
+}
+
+function restart() {
+    currentQuestion = 0;
+    document.getElementById("password").value = "";
+    document.getElementById("unlockMessage").textContent = "";
+    showPage("home");
+}
+
+document.getElementById("letterContent").textContent = loveLetter;
+
+// ===== 飄雪動畫 =====
+
+for (let i = 0; i < 40; i++) {
+    const snow = document.createElement("span");
+
+    snow.className = "snowflake";
+    snow.textContent = "❄";
+    snow.setAttribute("aria-hidden", "true");
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = Math.random() * 12 + 6 + "px";
+    snow.style.opacity = Math.random() * 0.7 + 0.3;
+    snow.style.animationDuration = Math.random() * 8 + 6 + "s";
+    snow.style.animationDelay = -Math.random() * 12 + "s";
+
+    document.body.appendChild(snow);
+}
+
+</script>
+
+</body>
+</html>
